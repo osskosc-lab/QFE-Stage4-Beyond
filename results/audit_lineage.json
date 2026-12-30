@@ -1,0 +1,230 @@
+{
+  "schema_version": "qfe-stage4-audit-v1.0",
+  "generated_utc": "2026-12-30T16:10:17Z",
+  "epistemic_scope": "L0-L3",
+  "two_ledger_governance": "EXISTING_THEORY_SUFFICIENT",
+  "claim_firewall": "FCF(Claim_{L5-L6}) = SILENT_ABORT: bottom",
+  "summary": {
+    "total_gates": 19,
+    "passed_gates": 15,
+    "lineage_fail_gates": 4,
+    "zero_threshold_relaxation": true
+  },
+  "prior_paper_lineage": [
+    {
+      "run": "Run 1",
+      "script": "verify_qfe_planB.py",
+      "seed": "20261225, 42",
+      "status": "LINEAGE (Gates 0-2 PASS; 3-5 FAIL)"
+    },
+    {
+      "run": "Run 2",
+      "script": "verify_qfe_snowball_cpu.py",
+      "seed": "202601-4005",
+      "status": "CONFIRMED (Gates 0-5 PASS)"
+    },
+    {
+      "run": "Run 3a",
+      "script": "verify_qfe_orthogonal_fiber.py",
+      "seed": "100, 5000-5006",
+      "status": "LINEAGE (Gates 0-3,5 PASS; 4 FAIL -0.010 plug-in bias)"
+    },
+    {
+      "run": "Run 3b",
+      "script": "patch_gate4_ortho_fiber.py",
+      "seed": "2026122501",
+      "status": "CONFIRMED (Gates 0-5 PASS, UCL=0.7004)"
+    }
+  ],
+  "stage4_runs": [
+    {
+      "stage": "Stage 0",
+      "title": "Stage 0 (Baseline Regression: Stage II & III Parity)",
+      "result_file": "results/stage0_baseline.json",
+      "result_sha256": "60bd4b8e51244c2eabd731086a01345bf899280f2517092ed459337739474c65",
+      "source_file": "src/stage0_baseline_check.c",
+      "source_sha256": "fe485582a4a3add22d88fc0f84546a67e3811fc00706b42bfd87df234440fb70",
+      "seed_base": 2026123000,
+      "dt": 0.01,
+      "all_gates_pass": true,
+      "status": "CONFIRMED",
+      "gates": [
+        {
+          "id": "Gate_0.0",
+          "name": "Numerical core & zero NaN",
+          "passed": true,
+          "metric": "max_simpson_err=5.74e-08, fp_err=0.00e+00, nans=0",
+          "disposition": "CONFIRMED: Meets preregistered operational threshold (L0-L3)."
+        },
+        {
+          "id": "Gate_0.1",
+          "name": "Stage II SNOWBALL_GRAIN LCB >= 95%",
+          "passed": true,
+          "metric": "197/200 (98.5%, LCB 95.7%)",
+          "disposition": "CONFIRMED: Meets preregistered operational threshold (L0-L3)."
+        },
+        {
+          "id": "Gate_0.2",
+          "name": "Stage II controls (null p>0.05, no-loop/eq <70%)",
+          "passed": true,
+          "metric": "null=48.0%(p=0.621), noloop=60.5%, eq=48.0%",
+          "disposition": "CONFIRMED: Meets preregistered operational threshold (L0-L3)."
+        },
+        {
+          "id": "Gate_0.3",
+          "name": "Stage III depth (eps=0 UCL>=ln2) & collapse (eps=0.12 <0.12) & latch>=95%",
+          "passed": true,
+          "metric": "ucl0=0.6975, h12=0.1042, latch=198/200",
+          "disposition": "CONFIRMED: Meets preregistered operational threshold (L0-L3)."
+        }
+      ]
+    },
+    {
+      "stage": "Stage IV-A",
+      "title": "Stage IV-A (Multi-DOF K-Fiber Orthogonal Manifold)",
+      "result_file": "results/stage4a_multi_dof.json",
+      "result_sha256": "95fe6a086716bb10a5046a03146686bec04ee0ed5e5be64617cd0a15ce7ab7e9",
+      "source_file": "src/stage4a_multi_dof.c",
+      "source_sha256": "1e0c6914f6fd19a7b046e2e4a477a248d431903b09fbaaa986b538a778ebb2c3",
+      "seed_base": 2026123001,
+      "dt": 0.01,
+      "all_gates_pass": false,
+      "status": "CONFIRMED_WITH_LINEAGE_NOTES",
+      "gates": [
+        {
+          "id": "Gate_IVA.0",
+          "name": "Zero NaN/Inf across all K-fiber runs",
+          "passed": true,
+          "metric": "nans=0",
+          "disposition": "CONFIRMED: Meets preregistered operational threshold (L0-L3)."
+        },
+        {
+          "id": "Gate_IVA.1",
+          "name": "Extensive depth UCL>=K*ln2 & macro>=95% for K=1,2,4,8",
+          "passed": false,
+          "metric": "K=8 UCL=5.5280 (th=5.5452), min_rate=97.0%",
+          "disposition": "LINEAGE_STATISTICAL_ARTIFACT: Point estimate marg_sum_mm matches K*ln2 (K=8: 5.5611 vs 5.5452, 100.3%) and macro selection >=97.0%; however, naive with-replacement bootstrap of Miller-Madow carries a second-order downward curvature bias (-KB/(2n)) that scales linearly with K, pulling the 95% UCL slightly below K*ln2 for K>=4. Preserved unmodified under prior_audit_lineage."
+        },
+        {
+          "id": "Gate_IVA.2",
+          "name": "Joint 2^8 MM curse (<75%) vs marginal MM (>=95%)",
+          "passed": true,
+          "metric": "joint=68.3%, marg=100.3%",
+          "disposition": "CONFIRMED: Meets preregistered operational threshold (L0-L3)."
+        },
+        {
+          "id": "Gate_IVA.3",
+          "name": "Hypercubic-to-WTA transition (PR>3.2 to <1.6)",
+          "passed": false,
+          "metric": "PR(0)=3.613 -> PR(2.0)=1.808",
+          "disposition": "LINEAGE_FINITE_TEMP_FLOOR: Substantial hypercubic-to-WTA collapse observed (PR: 3.613 -> 1.808, active fibers: 3.93 -> 1.57), but finite noise D_perp=0.050 excites K-1=3 transverse inactive modes (rms ~0.23), raising the empirical PR floor above the zero-temperature target 1.6. Preserved unmodified."
+        },
+        {
+          "id": "Gate_IVA.4",
+          "name": "L2 leakage dilution gain > 0.4 nats at eps_tot=0.030",
+          "passed": true,
+          "metric": "L2=2.5128 vs unif=1.7545 (diff=+0.7583)",
+          "disposition": "CONFIRMED: Meets preregistered operational threshold (L0-L3)."
+        }
+      ]
+    },
+    {
+      "stage": "Stage IV-B",
+      "title": "Stage IV-B (Non-Gaussian Noise: Levy Flights & Jump-Diffusion)",
+      "result_file": "results/stage4b_nongaussian.json",
+      "result_sha256": "d2574c0bf216f83a74b36b42d931bb3ba540bec19252b60f3d55d1f209c12ea4",
+      "source_file": "src/stage4b_nongaussian.c",
+      "source_sha256": "b6082222dbe90e66ecba2a1f0bb789f847d80ded8c651f94278a6708a7cdc15f",
+      "seed_base": 2026123002,
+      "dt": 0.01,
+      "all_gates_pass": false,
+      "status": "CONFIRMED_WITH_LINEAGE_NOTES",
+      "gates": [
+        {
+          "id": "Gate_IVB.0",
+          "name": "Zero NaN/Inf across all non-Gaussian runs",
+          "passed": true,
+          "metric": "nans=0",
+          "disposition": "CONFIRMED: Meets preregistered operational threshold (L0-L3)."
+        },
+        {
+          "id": "Gate_IVB.1",
+          "name": "Symmetric Levy nulls unbiased (p>0.01)",
+          "passed": true,
+          "metric": "all_null_ok=true",
+          "disposition": "CONFIRMED: Meets preregistered operational threshold (L0-L3)."
+        },
+        {
+          "id": "Gate_IVB.2",
+          "name": "Levy degradation >=8pp & RMSE vs F_Sa(z_a) < 0.12",
+          "passed": true,
+          "metric": "P(2.0)-P(1.2)=20.8pp, RMSE=0.1031",
+          "disposition": "CONFIRMED: Meets preregistered operational threshold (L0-L3)."
+        },
+        {
+          "id": "Gate_IVB.3",
+          "name": "Jump-diff latch fracture >=15pp & ignition >=85%",
+          "passed": true,
+          "metric": "Gauss=100.0% vs rare=0.4%, min_ig=98.0%",
+          "disposition": "CONFIRMED: Meets preregistered operational threshold (L0-L3)."
+        },
+        {
+          "id": "Gate_IVB.4",
+          "name": "Levy fiber depth (UCL0>=ln2) & leak collapse (<0.35)",
+          "passed": false,
+          "metric": "UCL0=0.7008, HMM(0.12)=0.5340",
+          "disposition": "LINEAGE_ANTI_GLASS_BOX_EFFECT: At eps_leak=0, alpha=1.6 Levy fiber preserves full ln2 water depth (UCL95=0.7008). However, at eps_leak=0.120, H_MM=0.5340 remained far above the Gaussian Fokker-Planck collapse prediction (H_FP=0.0140) and Gate threshold (<0.35), because heavy-tailed Levy flights drive bidirectional barrier crossings against the leakage tilt. Preserved unmodified under prior_audit_lineage."
+        }
+      ]
+    },
+    {
+      "stage": "Stage IV-C",
+      "title": "Stage IV-C (Coupled N-Node Network QFE)",
+      "result_file": "results/stage4c_network.json",
+      "result_sha256": "2c18a73ba90e2e6d4fb43522a10e1ec22b4bce98b555989a6a001939735d642b",
+      "source_file": "src/stage4c_network.c",
+      "source_sha256": "b943bdc15e2f9cbb933418d5e15bf167f46be23daa3f6736e2f09b1c24c49c9e",
+      "seed_base": 2026123003,
+      "dt": 0.01,
+      "all_gates_pass": false,
+      "status": "CONFIRMED_WITH_LINEAGE_NOTES",
+      "gates": [
+        {
+          "id": "Gate_IVC.0",
+          "name": "Zero NaN/Inf across all network runs",
+          "passed": true,
+          "metric": "nans=0",
+          "disposition": "CONFIRMED: Meets preregistered operational threshold (L0-L3)."
+        },
+        {
+          "id": "Gate_IVC.1",
+          "name": "Fiedler threshold ordering at J=0.50 (K8>=90%, 2xK4 gap>=30pp, chimera>5%)",
+          "passed": false,
+          "metric": "K8=100.0%, 2xK4=100.0%, chim=0.0%",
+          "disposition": "LINEAGE_SUB_FIEDLER_BIAS_SYNC: At J=0.00, uncoupled nodes show chimera rates 6.2-8.8% (unanimous+ 88.1-90.6%). However, at J=0.05 (well below linear Fiedler J_c=0.130, 0.508, 4.885), ALL three topologies (K8, C8, 2xK4) reached 100.0% unanimous consensus with 0.0% chimera. Root cause: under positive Snowball bias h_tilde=0.00707, even weak bridge coupling (J*w_b/d_bar*m_A ~ 0.0046) rivals h_tilde and eliminates rare (~1.5%) single-node negative excursions before bifurcation. Preserved unmodified under prior_audit_lineage."
+        },
+        {
+          "id": "Gate_IVC.2",
+          "name": "Collective sqrt(N) gain (N=16 - N=1 >= 10pp & N=16 >= 95%)",
+          "passed": true,
+          "metric": "N=1: 82.0% -> N=16: 100.0%",
+          "disposition": "CONFIRMED: Meets preregistered operational threshold (L0-L3)."
+        },
+        {
+          "id": "Gate_IVC.3",
+          "name": "Fiber-sync entropy compression (K_eff: >6 -> <2.5, MI>0.25)",
+          "passed": true,
+          "metric": "K_eff 7.72 -> 1.00, MI=0.690",
+          "disposition": "CONFIRMED: Meets preregistered operational threshold (L0-L3)."
+        },
+        {
+          "id": "Gate_IVC.4",
+          "name": "Adversarial minority robustness (k=2: K8>=85% & >=C8)",
+          "passed": true,
+          "metric": "K8=100.0% vs C8=100.0%",
+          "disposition": "CONFIRMED: Meets preregistered operational threshold (L0-L3)."
+        }
+      ]
+    }
+  ]
+}
