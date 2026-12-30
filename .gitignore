@@ -1,0 +1,16 @@
+# Compiled binaries & object files
+src/stage0_baseline_check
+src/stage4a_multi_dof
+src/stage4b_nongaussian
+src/stage4c_network
+*.o
+*.so
+*.out
+
+# OS & Python caches
+__pycache__/
+*.pyc
+.DS_Store
+
+# Raw reference PDFs
+*.pdf

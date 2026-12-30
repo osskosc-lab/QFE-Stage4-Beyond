@@ -1,2 +1,5 @@
 # QFE-Stage4-Beyond
-Stage IV Beyond-Stage-III Extension of First-Order Qualia Ferry Equation (L0-L3): Multi-DOF K-Fiber Manifold, Non-Gaussian Levy/Jump Noise, Coupled N-Node Networks &amp; Visualization
+
+Stage IV mathematical & stochastic extension of the First-Order Phase-Transition Qualia Ferry Equation (QFE), strictly within L0–L3 operational strata under Two-Ledger Governance / Claim Firewall.
+
+Status: Initializing visualization & simulation pipeline (Stage 0 → IV-A → IV-B → IV-C).
