@@ -1,0 +1,27 @@
+{
+  "stage": "Stage 0 (Baseline Regression: Stage II & III Parity)",
+  "epistemic_scope": "L0-L3",
+  "two_ledger_tag": "EXISTING_THEORY_SUFFICIENT",
+  "seed_base": 2026123000,
+  "dt": 0.0100,
+  "params": {"r_ignite": 0.14872737, "m_ig_star": 1.43937035, "m_sv_star": 1.17783629, "lambda_cool": 166.863385, "z0": 2.413781, "phi_z0": 0.992106, "eps_crit_qf12": 0.015229},
+  "numerical_checks": {"max_cdf_alpha2_err": 0.000e+00, "max_simpson_gil_pelaez_err": 5.743e-08, "h_fp_zero": 0.693147180560, "fp_zero_err": 0.000e+00, "total_nans": 0},
+  "stage2_arms": [
+    {"name": "SNOWBALL_GRAIN", "h_sys": 0.0200, "g": 4.00, "theta_u": 0.00, "T_sim": 5360.0, "pos": 197, "neg": 3, "mid": 0, "n": 200, "rate": 0.985000, "ci_lo": 0.956834, "ci_hi": 0.994886, "h_sign": 0.077883, "p_binom": 0.000000, "nan_count": 0},
+    {"name": "SNOWBALL_NULL", "h_sys": 0.0000, "g": 4.00, "theta_u": 0.00, "T_sim": 5360.0, "pos": 96, "neg": 95, "mid": 9, "n": 200, "rate": 0.480000, "ci_lo": 0.411792, "ci_hi": 0.548962, "h_sign": 0.692947, "p_binom": 0.620729, "nan_count": 0},
+    {"name": "NO_LOOP_PLAN_B", "h_sys": 0.0200, "g": 0.00, "theta_u": 0.00, "T_sim": 120.0, "pos": 121, "neg": 79, "mid": 0, "n": 200, "rate": 0.605000, "ci_lo": 0.535883, "ci_hi": 0.670159, "h_sign": 0.670932, "p_binom": 0.003635, "nan_count": 0},
+    {"name": "EQUILIBRIUM_NOISE", "h_sys": 0.0200, "g": 4.00, "theta_u": 1.00, "T_sim": 5360.0, "pos": 96, "neg": 104, "mid": 0, "n": 200, "rate": 0.480000, "ci_lo": 0.411792, "ci_hi": 0.548962, "h_sign": 0.692347, "p_binom": 0.620729, "nan_count": 0}
+  ],
+  "stage3_fiber_check": [
+    {"eps_leak": 0.0000, "beta_perp": 0.000000, "pos_m": 198, "latch_ok": 198, "n": 200, "h_plug": 0.680474, "h_mm": 0.690474, "mm_lo5": 0.656462, "mm_ucl95": 0.697453, "h_fp": 0.693147, "l_qf12": 0.693147, "h_sign": 0.056002, "mi_plug": 0.000115, "nan_count": 0},
+    {"eps_leak": 0.0150, "beta_perp": 0.431811, "pos_m": 198, "latch_ok": 198, "n": 200, "h_plug": 0.633467, "h_mm": 0.643467, "mm_lo5": 0.585775, "mm_ucl95": 0.669477, "h_fp": 0.620282, "l_qf12": 0.010660, "h_sign": 0.056002, "mi_plug": 0.004105, "nan_count": 0},
+    {"eps_leak": 0.1200, "beta_perp": 3.454489, "pos_m": 196, "latch_ok": 196, "n": 200, "h_plug": 0.094202, "h_mm": 0.104202, "mm_lo5": 0.050910, "mm_ucl95": 0.149549, "h_fp": 0.014006, "l_qf12": 0.000000, "h_sign": 0.098039, "mi_plug": 0.085529, "nan_count": 0}
+  ],
+  "gates": [
+    {"id": "Gate_0.0", "name": "Numerical core & zero NaN", "passed": true, "metric": "max_simpson_err=5.74e-08, fp_err=0.00e+00, nans=0"},
+    {"id": "Gate_0.1", "name": "Stage II SNOWBALL_GRAIN LCB >= 95%", "passed": true, "metric": "197/200 (98.5%, LCB 95.7%)"},
+    {"id": "Gate_0.2", "name": "Stage II controls (null p>0.05, no-loop/eq <70%)", "passed": true, "metric": "null=48.0%(p=0.621), noloop=60.5%, eq=48.0%"},
+    {"id": "Gate_0.3", "name": "Stage III depth (eps=0 UCL>=ln2) & collapse (eps=0.12 <0.12) & latch>=95%", "passed": true, "metric": "ucl0=0.6975, h12=0.1042, latch=198/200"}
+  ],
+  "all_gates_pass": true
+}

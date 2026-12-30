@@ -1,0 +1,62 @@
+{
+  "stage": "Stage IV-B (Non-Gaussian Noise: Levy Flights & Jump-Diffusion)",
+  "epistemic_scope": "L0-L3",
+  "two_ledger_tag": "EXISTING_THEORY_SUFFICIENT",
+  "seed_base": 2026123002,
+  "dt": 0.0100,
+  "exp_levy_alpha": [
+    {"alpha": 2.00, "n": 250, "pos": 246, "neg": 2, "mid": 2, "rate": 0.984000, "ci_lo": 0.959590, "ci_hi": 0.993761, "z_alpha": 3.413602, "f_theory_lin": 0.992106, "f_theory_renorm": 0.985087, "h_sign": 0.046594, "nan_count": 0},
+    {"alpha": 1.90, "n": 250, "pos": 242, "neg": 6, "mid": 2, "rate": 0.968000, "ci_lo": 0.938138, "ci_hi": 0.983698, "z_alpha": 2.810056, "f_theory_lin": 0.970586, "f_theory_renorm": 0.957468, "h_sign": 0.127720, "nan_count": 0},
+    {"alpha": 1.80, "n": 250, "pos": 235, "neg": 14, "mid": 1, "rate": 0.940000, "ci_lo": 0.903377, "ci_hi": 0.963306, "z_alpha": 2.260263, "f_theory_lin": 0.934328, "f_theory_renorm": 0.915550, "h_sign": 0.215816, "nan_count": 0},
+    {"alpha": 1.70, "n": 250, "pos": 233, "neg": 17, "mid": 0, "rate": 0.932000, "ci_lo": 0.893811, "ci_hi": 0.957114, "z_alpha": 1.768842, "f_theory_lin": 0.882964, "f_theory_renorm": 0.860613, "h_sign": 0.248435, "nan_count": 0},
+    {"alpha": 1.60, "n": 250, "pos": 226, "neg": 22, "mid": 2, "rate": 0.904000, "ci_lo": 0.861134, "ci_hi": 0.934638, "z_alpha": 1.339583, "f_theory_lin": 0.819839, "f_theory_renorm": 0.796916, "h_sign": 0.307141, "nan_count": 0},
+    {"alpha": 1.50, "n": 250, "pos": 217, "neg": 30, "mid": 3, "rate": 0.868000, "ci_lo": 0.820420, "ci_hi": 0.904442, "z_alpha": 0.975037, "f_theory_lin": 0.751256, "f_theory_renorm": 0.730590, "h_sign": 0.382567, "nan_count": 0},
+    {"alpha": 1.40, "n": 250, "pos": 209, "neg": 41, "mid": 0, "rate": 0.836000, "ci_lo": 0.785082, "ci_hi": 0.876749, "z_alpha": 0.676058, "f_theory_lin": 0.684514, "f_theory_renorm": 0.667933, "h_sign": 0.446244, "nan_count": 0},
+    {"alpha": 1.20, "n": 250, "pos": 194, "neg": 54, "mid": 2, "rate": 0.776000, "ci_lo": 0.720365, "ci_hi": 0.823282, "z_alpha": 0.267018, "f_theory_lin": 0.578853, "f_theory_renorm": 0.571153, "h_sign": 0.521798, "nan_count": 0}
+  ],
+  "exp_levy_nulls": [
+    {"alpha": 2.00, "n": 200, "pos": 90, "neg": 99, "mid": 11, "rate": 0.450000, "ci_lo": 0.382641, "ci_hi": 0.519244, "p_binom": 0.178964, "h_sign": 0.691897, "nan_count": 0},
+    {"alpha": 1.60, "n": 200, "pos": 91, "neg": 103, "mid": 6, "rate": 0.455000, "ci_lo": 0.387482, "ci_hi": 0.524214, "p_binom": 0.229247, "h_sign": 0.691897, "nan_count": 0},
+    {"alpha": 1.20, "n": 200, "pos": 96, "neg": 103, "mid": 1, "rate": 0.480000, "ci_lo": 0.411792, "ci_hi": 0.548962, "p_binom": 0.620729, "h_sign": 0.692347, "nan_count": 0}
+  ],
+  "exp_levy_tau": [
+    {"alpha": 2.00, "tau_u": 5.0, "T_sim": 600.0, "exponent_th": 0.500000, "n": 200, "pos": 144, "rate": 0.720000, "ci_lo": 0.654077, "ci_hi": 0.777631, "z_alpha": 1.137867, "f_theory_lin": 0.789473, "f_theory_renorm": 0.765508, "nan_count": 0},
+    {"alpha": 2.00, "tau_u": 15.0, "T_sim": 1800.0, "exponent_th": 0.500000, "n": 200, "pos": 177, "rate": 0.885000, "ci_lo": 0.833353, "ci_hi": 0.922136, "z_alpha": 1.970844, "f_theory_lin": 0.918280, "f_theory_renorm": 0.895122, "nan_count": 0},
+    {"alpha": 2.00, "tau_u": 45.0, "T_sim": 5400.0, "exponent_th": 0.500000, "n": 200, "pos": 198, "rate": 0.990000, "ci_lo": 0.964278, "ci_hi": 0.997253, "z_alpha": 3.413602, "f_theory_lin": 0.992106, "f_theory_renorm": 0.985087, "nan_count": 0},
+    {"alpha": 2.00, "tau_u": 90.0, "T_sim": 10800.0, "exponent_th": 0.500000, "n": 200, "pos": 200, "rate": 1.000000, "ci_lo": 0.981155, "ci_hi": 1.000000, "z_alpha": 4.827563, "f_theory_lin": 0.999679, "f_theory_renorm": 0.998938, "nan_count": 0},
+    {"alpha": 1.50, "tau_u": 5.0, "T_sim": 600.0, "exponent_th": 0.333333, "n": 200, "pos": 127, "rate": 0.635000, "ci_lo": 0.566317, "ci_hi": 0.698595, "z_alpha": 0.468749, "f_theory_lin": 0.631162, "f_theory_renorm": 0.618635, "nan_count": 0},
+    {"alpha": 1.50, "tau_u": 15.0, "T_sim": 1800.0, "exponent_th": 0.333333, "n": 200, "pos": 152, "rate": 0.760000, "ci_lo": 0.696267, "ci_hi": 0.813934, "z_alpha": 0.676053, "f_theory_lin": 0.683993, "f_theory_renorm": 0.667264, "nan_count": 0},
+    {"alpha": 1.50, "tau_u": 45.0, "T_sim": 5400.0, "exponent_th": 0.333333, "n": 200, "pos": 178, "rate": 0.890000, "ci_lo": 0.839073, "ci_hi": 0.926228, "z_alpha": 0.975037, "f_theory_lin": 0.751256, "f_theory_renorm": 0.730590, "nan_count": 0},
+    {"alpha": 1.50, "tau_u": 90.0, "T_sim": 10800.0, "exponent_th": 0.333333, "n": 200, "pos": 191, "rate": 0.955000, "ci_lo": 0.916703, "ci_hi": 0.976147, "z_alpha": 1.228470, "f_theory_lin": 0.798951, "f_theory_renorm": 0.776923, "nan_count": 0},
+    {"alpha": 1.20, "tau_u": 5.0, "T_sim": 600.0, "exponent_th": 0.166667, "n": 200, "pos": 113, "rate": 0.565000, "ci_lo": 0.495707, "ci_hi": 0.631843, "z_alpha": 0.185140, "f_theory_lin": 0.555065, "f_theory_renorm": 0.549621, "nan_count": 0},
+    {"alpha": 1.20, "tau_u": 15.0, "T_sim": 1800.0, "exponent_th": 0.166667, "n": 200, "pos": 122, "rate": 0.610000, "ci_lo": 0.540937, "ci_hi": 0.674917, "z_alpha": 0.222341, "f_theory_lin": 0.565936, "f_theory_renorm": 0.559450, "nan_count": 0},
+    {"alpha": 1.20, "tau_u": 45.0, "T_sim": 5400.0, "exponent_th": 0.166667, "n": 200, "pos": 165, "rate": 0.825000, "ci_lo": 0.766356, "ci_hi": 0.871395, "z_alpha": 0.267018, "f_theory_lin": 0.578853, "f_theory_renorm": 0.571153, "nan_count": 0},
+    {"alpha": 1.20, "tau_u": 90.0, "T_sim": 10800.0, "exponent_th": 0.166667, "n": 200, "pos": 171, "rate": 0.855000, "ci_lo": 0.799513, "ci_hi": 0.897106, "z_alpha": 0.299717, "f_theory_lin": 0.588198, "f_theory_renorm": 0.579637, "nan_count": 0}
+  ],
+  "exp_jump_diffusion": [
+    {"label": "Gaussian_ref", "eta_j": 0.00, "lambda_j": 0.000, "sigma_j": 0.000000, "n": 250, "ig_pos": 248, "ig_rate": 0.992000, "ig_ci_lo": 0.971305, "ig_ci_hi": 0.997803, "latch_end_ok": 250, "latch_end_rate": 1.000000, "latch_never_exit": 250, "latch_survival": 1.000000, "latch_ci_lo": 0.984867, "latch_ci_hi": 1.000000, "mean_fet": 2000.000, "mean_jumps_latch": 0.00, "nan_count": 0},
+    {"label": "JumpDiff", "eta_j": 0.50, "lambda_j": 50.000, "sigma_j": 0.014142, "n": 250, "ig_pos": 245, "ig_rate": 0.980000, "ig_ci_lo": 0.954044, "ig_ci_hi": 0.991428, "latch_end_ok": 250, "latch_end_rate": 1.000000, "latch_never_exit": 250, "latch_survival": 1.000000, "latch_ci_lo": 0.984867, "latch_ci_hi": 1.000000, "mean_fet": 2000.000, "mean_jumps_latch": 100005.20, "nan_count": 0},
+    {"label": "JumpDiff", "eta_j": 0.50, "lambda_j": 10.000, "sigma_j": 0.031623, "n": 250, "ig_pos": 247, "ig_rate": 0.988000, "ig_ci_lo": 0.965319, "ig_ci_hi": 0.995911, "latch_end_ok": 250, "latch_end_rate": 1.000000, "latch_never_exit": 250, "latch_survival": 1.000000, "latch_ci_lo": 0.984867, "latch_ci_hi": 1.000000, "mean_fet": 2000.000, "mean_jumps_latch": 19991.89, "nan_count": 0},
+    {"label": "JumpDiff", "eta_j": 0.50, "lambda_j": 2.000, "sigma_j": 0.070711, "n": 250, "ig_pos": 249, "ig_rate": 0.996000, "ig_ci_lo": 0.977694, "ig_ci_hi": 0.999294, "latch_end_ok": 250, "latch_end_rate": 1.000000, "latch_never_exit": 250, "latch_survival": 1.000000, "latch_ci_lo": 0.984867, "latch_ci_hi": 1.000000, "mean_fet": 2000.000, "mean_jumps_latch": 4005.13, "nan_count": 0},
+    {"label": "JumpDiff", "eta_j": 0.50, "lambda_j": 0.500, "sigma_j": 0.141421, "n": 250, "ig_pos": 247, "ig_rate": 0.988000, "ig_ci_lo": 0.965319, "ig_ci_hi": 0.995911, "latch_end_ok": 250, "latch_end_rate": 1.000000, "latch_never_exit": 248, "latch_survival": 0.992000, "latch_ci_lo": 0.971305, "latch_ci_hi": 0.997803, "mean_fet": 1989.835, "mean_jumps_latch": 1001.28, "nan_count": 0},
+    {"label": "JumpDiff", "eta_j": 0.50, "lambda_j": 0.100, "sigma_j": 0.316228, "n": 250, "ig_pos": 246, "ig_rate": 0.984000, "ig_ci_lo": 0.959590, "ig_ci_hi": 0.993761, "latch_end_ok": 250, "latch_end_rate": 1.000000, "latch_never_exit": 8, "latch_survival": 0.032000, "latch_ci_lo": 0.016302, "latch_ci_hi": 0.061862, "mean_fet": 511.099, "mean_jumps_latch": 199.90, "nan_count": 0},
+    {"label": "JumpDiff", "eta_j": 0.50, "lambda_j": 0.020, "sigma_j": 0.707107, "n": 250, "ig_pos": 247, "ig_rate": 0.988000, "ig_ci_lo": 0.965319, "ig_ci_hi": 0.995911, "latch_end_ok": 250, "latch_end_rate": 1.000000, "latch_never_exit": 1, "latch_survival": 0.004000, "latch_ci_lo": 0.000706, "latch_ci_hi": 0.022306, "mean_fet": 275.322, "mean_jumps_latch": 40.07, "nan_count": 0}
+  ],
+  "exp_levy_fiber": [
+    {"eps_leak": 0.000, "alpha_fiber": 1.60, "n": 200, "pos_m": 193, "h_plug": 0.690142, "h_mm": 0.700142, "mm_lo5": 0.673352, "mm_ucl95": 0.700775, "h_fp_gauss_ref": 0.693147, "l_qf12_gauss_ref": 0.693147, "nan_count": 0},
+    {"eps_leak": 0.010, "alpha_fiber": 1.60, "n": 200, "pos_m": 198, "h_plug": 0.678606, "h_mm": 0.688606, "mm_lo5": 0.652273, "mm_ucl95": 0.697420, "h_fp_gauss_ref": 0.659370, "l_qf12_gauss_ref": 0.238156, "nan_count": 0},
+    {"eps_leak": 0.015, "alpha_fiber": 1.60, "n": 200, "pos_m": 198, "h_plug": 0.677605, "h_mm": 0.687605, "mm_lo5": 0.649640, "mm_ucl95": 0.696546, "h_fp_gauss_ref": 0.620282, "l_qf12_gauss_ref": 0.010660, "nan_count": 0},
+    {"eps_leak": 0.030, "alpha_fiber": 1.60, "n": 200, "pos_m": 198, "h_plug": 0.675986, "h_mm": 0.685986, "mm_lo5": 0.648109, "mm_ucl95": 0.695603, "h_fp_gauss_ref": 0.455962, "l_qf12_gauss_ref": 0.000000, "nan_count": 0},
+    {"eps_leak": 0.060, "alpha_fiber": 1.60, "n": 200, "pos_m": 195, "h_plug": 0.667830, "h_mm": 0.677830, "mm_lo5": 0.635096, "mm_ucl95": 0.691503, "h_fp_gauss_ref": 0.169963, "l_qf12_gauss_ref": 0.000000, "nan_count": 0},
+    {"eps_leak": 0.120, "alpha_fiber": 1.60, "n": 200, "pos_m": 198, "h_plug": 0.523983, "h_mm": 0.533983, "mm_lo5": 0.458306, "mm_ucl95": 0.584848, "h_fp_gauss_ref": 0.014006, "l_qf12_gauss_ref": 0.000000, "nan_count": 0}
+  ],
+  "levy_rmse_vs_linear_theory": 0.103099,
+  "gates": [
+    {"id": "Gate_IVB.0", "name": "Zero NaN/Inf across all non-Gaussian runs", "passed": true, "metric": "nans=0"},
+    {"id": "Gate_IVB.1", "name": "Symmetric Levy nulls unbiased (p>0.01)", "passed": true, "metric": "all_null_ok=true"},
+    {"id": "Gate_IVB.2", "name": "Levy degradation >=8pp & RMSE vs F_Sa(z_a) < 0.12", "passed": true, "metric": "P(2.0)-P(1.2)=20.8pp, RMSE=0.1031"},
+    {"id": "Gate_IVB.3", "name": "Jump-diff latch fracture >=15pp & ignition >=85%", "passed": true, "metric": "Gauss=100.0% vs rare=0.4%, min_ig=98.0%"},
+    {"id": "Gate_IVB.4", "name": "Levy fiber depth (UCL0>=ln2) & leak collapse (<0.35)", "passed": false, "metric": "UCL0=0.7008, HMM(0.12)=0.5340"}
+  ],
+  "all_gates_pass": false
+}
